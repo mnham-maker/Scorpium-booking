@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Scorpium — Book an Appointment</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #f0f0f2;
+    --muted: #7a7a8a;
+    --accent: #e8531a;
+    --accent-soft: rgba(232,83,26,0.12);
+    --accent-hover: rgba(232,83,26,0.2);
+    --green: #22c55e;
+    --green-soft: rgba(34,197,94,0.1);
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+  }
+
+  .logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  .logo-text span {
+    color: var(--accent);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.1s ease forwards;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 20px auto 36px;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.15s ease forwards;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .closer-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.18s, background 0.18s, transform 0.15s;
+    opacity: 0;
+    animation: fadeUp 0.45s ease forwards;
+  }
+
+  .closer-card:hover {
+    border-color: var(--border-hover);
+    background: var(--surface2);
+    transform: translateY(-2px);
+  }
+
+  .closer-card:active {
+    transform: translateY(0px);
+  }
+
+  .avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid rgba(232,83,26,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .closer-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .closer-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .closer-role {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .arrow {
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: color 0.18s, transform 0.18s;
+  }
+
+  .closer-card:hover .arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 2px var(--green-soft);
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .footer-note {
+    margin-top: 44px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.6s ease forwards;
+    line-height: 1.7;
+  }
+
+  .footer-note strong {
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .closer-card:nth-child(1) { animation-delay: 0.2s; }
+  .closer-card:nth-child(2) { animation-delay: 0.25s; }
+  .closer-card:nth-child(3) { animation-delay: 0.3s; }
+  .closer-card:nth-child(4) { animation-delay: 0.35s; }
+  .closer-card:nth-child(5) { animation-delay: 0.4s; }
+  .closer-card:nth-child(6) { animation-delay: 0.45s; }
+
+  @media (max-width: 520px) {
+    .header h1 { font-size: 22px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="logo-bar">
+  <div class="logo-mark">SC</div>
+  <div class="logo-text">Scorpium <span>Inc.</span></div>
+</div>
+
+<div class="header">
+  <h1>Book a Closer Appointment</h1>
+  <p>Select the closer you want to book for.<br/>They'll receive a calendar confirmation automatically.</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="grid">
+
+  <!-- ============================================================
+       INSTRUCTIONS FOR SETUP:
+       Replace each href="https://cal.com/YOUR-CLOSER-LINK" with
+       the actual Cal.com personal booking link for that closer.
+       Replace "Closer Name" with their real name.
+       Replace the avatar initials (e.g. "JD") with their initials.
+       Add or remove .closer-card blocks to match your team size.
+  ================================================================ -->
+
+  <a class="closer-card" href="https://cal.com/closer-1-link" target="_blank">
+    <div class="avatar">JD</div>
+    <div class="closer-info">
+      <div class="closer-name">Jason D.</div>
+      <div class="closer-role">Senior Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="closer-card" href="https://cal.com/closer-2-link" target="_blank">
+    <div class="avatar">MS</div>
+    <div class="closer-info">
+      <div class="closer-name">Mike S.</div>
+      <div class="closer-role">Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="closer-card" href="https://cal.com/closer-3-link" target="_blank">
+    <div class="avatar">SR</div>
+    <div class="closer-info">
+      <div class="closer-name">Sarah R.</div>
+      <div class="closer-role">Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="closer-card" href="https://cal.com/closer-4-link" target="_blank">
+    <div class="avatar">CM</div>
+    <div class="closer-info">
+      <div class="closer-name">Carlos M.</div>
+      <div class="closer-role">Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="closer-card" href="https://cal.com/closer-5-link" target="_blank">
+    <div class="avatar">PK</div>
+    <div class="closer-info">
+      <div class="closer-name">Priya K.</div>
+      <div class="closer-role">Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="closer-card" href="https://cal.com/closer-6-link" target="_blank">
+    <div class="avatar">DT</div>
+    <div class="closer-info">
+      <div class="closer-name">Devon T.</div>
+      <div class="closer-role">Closer</div>
+    </div>
+    <div class="status-dot"></div>
+    <div class="arrow">›</div>
+  </a>
+
+</div>
+
+<div class="footer-note">
+  <strong>Internal use only — Scorpium Inc.</strong><br/>
+  All bookings auto-sync to the appointment tracker.
+</div>
+
+</body>
+</html>
